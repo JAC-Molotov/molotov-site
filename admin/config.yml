@@ -1,0 +1,142 @@
+# ============================================================
+# JAC Molotov — Decap CMS configuratie
+#
+# Dit bestand komt in je GitHub-repository als:  config.yml
+# (naast admin/index.html, zie de handleiding hieronder)
+#
+# Werkt met GitHub als backend. Vervang overal:
+#   -  JOUW-GEBRUIKERSNAAM  -> je GitHub-gebruikersnaam
+#   -  molotov-site         -> de naam van je repository
+# ============================================================
+
+backend:
+  name: github
+  repo: JAC-Molotov/molotov-site
+  branch: main
+
+# Voorbeeld voor GitLab:
+# backend:
+#   name: gitlab
+#   repo: JOUW-GEBRUIKERSNAAM/molotov-site
+#   branch: main
+
+site_url: https://JAC-Molotov.github.io/molotov-site
+logo_url: https://JAC-Molotov.github.io/molotov-site/favicon.png
+locale: nl
+
+media_folder: "uploads"
+public_folder: "uploads"
+
+publish_mode: editorial_workflow
+
+collections:
+  # ---------------- ALGEMENE TEKSTEN ----------------
+  - name: "teksten"
+    label: "Teksten"
+    description: "Alle tekstblokken op de website."
+    files:
+      - name: "site"
+        label: "Website-teksten"
+        file: "content.json"
+        format: "json"
+        editor:
+          preview: false
+        fields:
+          - label: "Hero"
+            name: "site"
+            widget: "object"
+            fields:
+              - { label: "Kicker (klein lijntje)", name: kicker, widget: string }
+              - { label: "Titel regel 1", name: heroTitel1, widget: string }
+              - { label: "Titel regel 2", name: heroTitel2, widget: string }
+              - { label: "Hero-tekst", name: heroSub, widget: text }
+              - { label: "Over-titel", name: overTitel, widget: string }
+              - { label: "Over-tekst", name: overTekst, widget: text }
+              - label: "Over ons kaarten"
+                name: overKaarten
+                widget: list
+                fields:
+                  - { label: "Titel", name: titel, widget: string }
+                  - { label: "Tekst", name: tekst, widget: text }
+              - { label: "Safe space inleiding", name: safeIntro, widget: text }
+              - label: "Safe space regels"
+                name: safeKaarten
+                widget: list
+                fields:
+                  - { label: "Titel", name: titel, widget: string }
+                  - { label: "Tekst", name: tekst, widget: text }
+              - { label: "Meewerken titel", name: werkTitel, widget: string }
+              - { label: "Meewerken tekst", name: werkTekst, widget: text }
+              - { label: "Adres", name: adres, widget: text }
+              - { label: "Facebook-link", name: fbUrl, widget: string }
+              - { label: "Instagram-link", name: igUrl, widget: string }
+              - { label: "Vragen-blok", name: contactInfo, widget: text }
+              - { label: "Footer-tekst", name: footerTekst, widget: string }
+
+  # ---------------- AGENDA / EVENTS ----------------
+  - name: "events"
+    label: "Agenda"
+    description: "Komende activiteiten. Ze verschijnen meteen op de agenda."
+    folder: "events"
+    format: "json"
+    extension: "json"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [datum, titel]
+    summary: "{{datum}} — {{titel}}"
+    fields:
+      - { label: "Datum (zoals getoond, bv. vr 12 feb)", name: datum, widget: string }
+      - { label: "Titel", name: titel, widget: string }
+      - { label: "Info (uur, prijs, extra)", name: info, widget: string, required: false }
+      - { label: "Sorteerdatum", name: sortDatum, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false }
+
+# ============================================================
+# HANDLEIDING (niet uploaden, dit is uitleg)
+#
+# 1. Zet je site op GitHub Pages (zie publicatiehandleiding).
+#
+# 2. Maak in de repository een map  admin/  met twee bestanden:
+#
+#    admin/index.html:
+#    -----------------
+#    <!doctype html>
+#    <html><head>
+#      <meta charset="utf-8"/>
+#      <meta name="viewport" content="width=device-width,initial-scale=1"/>
+#      <title>Molotov CMS</title>
+#    </head><body>
+#      <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+#    </body></html>
+#
+#    admin/config.yml:
+#    -----------------
+#    dit bestand (zonder dit commentaarblok)
+#
+# 3. Login aanzetten (kies één methode):
+#
+#    A) Netlify (gemakkelijkst):
+#       - Zet de site ook op Netlify (of koppel de GitHub-repo aan Netlify).
+#       - In Netlify: Settings > Identity > Enable Identity.
+#       - Registration: "Invite only", nodig kernleden uit per e-mail.
+#       - Settings > Identity > Services > Git Gateway > Enable.
+#       - Het CMS staat dan op https://jouw-site.netlify.app/admin/
+#
+#    B) GitHub-only: gebruik een externe OAuth-provider zoals
+#       https://github.com/i40west/netlify-cms-github-oauth-cloudflare
+#       (gratis via Cloudflare Workers) en vul bij backend ook in:
+#         base_url: https://jouw-oauth-worker.workers.dev
+#
+# 4. Kernleden surfen naar  https://jouw-site/admin/  ,
+#    loggen in met hun uitnodigingsmail en bewerken de teksten en agenda
+#    in een gebruiksvriendelijk scherm. Elke wijziging wordt een "draft",
+#    die na "Publiceren" automatisch naar GitHub wordt gezet en de
+#    live site binnen een minuut bijwerkt.
+#
+# 5. Eén keer goed zetten: zorg dat content.json in de repo de
+#    structuur { "site": {...}, "events": [...] } heeft, zoals de
+#    exportknop in het CMS-canvas produceert. Daarna neemt Decap
+#    die structuur over.
+#
+# KOSTEN: Decap is MIT-licentie, GitHub Pages gratis (publieke repo),
+# Netlify gratis tier dekt Identity + Git Gateway voor kleine teams.
+# ============================================================
