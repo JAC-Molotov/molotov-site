@@ -1,31 +1,52 @@
 {
   "site": {
-    "kicker": "Jeugdhuis · Gent",
+    "footerTekst": "JAC Molotov · Voetweg 48, 9000 Gent · 100% vrijwilligers, 0% winst.",
+    "overKaarten": [
+      {
+        "titel": "Café",
+        "tekst": "Goedkope drankjes, sfeer en muziek. Onze toog draait op vrijwilligers en de prijzen blijven menselijk."
+      },
+      {
+        "titel": "Podium",
+        "tekst": "Concerten, open mics en DJ-avonden voor bands en artiesten die nergens anders een plek krijgen."
+      },
+      {
+        "titel": "Collectief",
+        "tekst": "Workshops, filmavonden, lezingen en acties. Beslissingen nemen we samen, horizontaal en zonder hiërarchie."
+      }
+    ],
     "heroTitel1": "JAC",
     "heroTitel2": "MOLOTOV",
-    "heroSub": "Een zelfstandig collectief, een café, een podium en een safe space vlak bij de Overpoort. Geen bazen, geen winst: jongeren maken hier zelf de dienst uit.",
-    "overTitel": "Vrijheid, onder elkaars vleugels",
+    "heroSub": "Een zelfstandig collectief, een café, een podium en een safe(r) space vlak bij de Overpoort. Geen bazen, geen winst: jongeren maken hier zelf de dienst uit.",
     "overTekst": "JAC Molotov is een jeugdhuis in het centrum van Gent. We worden gedragen door een kern van vrijwilligers en staan los van elke overheid, kerk of commerciële exploitant. Alles wat hier gebeurt, wordt door de jongeren zelf beslist: wat er op het programma staat, wat er aan de toog staat en hoe de ruimte eruitziet.",
-    "overKaarten": [
-      { "titel": "Café", "tekst": "Goedkope drankjes, sfeer en muziek. Onze toog draait op vrijwilligers en de prijzen blijven menselijk." },
-      { "titel": "Podium", "tekst": "Concerten, open mics en DJ-avonden voor bands en artiesten die nergens anders een plek krijgen." },
-      { "titel": "Collectief", "tekst": "Workshops, filmavonden, lezingen en acties. Beslissingen nemen we samen, horizontaal en zonder hiërarchie." }
-    ],
-    "safeIntro": "Molotov is een plek waar je moet kunnen zijn wie je bent. Racisme, seksisme, homofobie, transfobie, fascisme, aanranding en agressie hebben hier geen plaats. Iemand die zich onveilig voelt, kan altijd terecht bij de toog of een kernlid.",
     "safeKaarten": [
-      { "titel": "Wees solidair", "tekst": "Look out for each other. Grijp in als je ziet dat iets niet kan, of verwittig iemand van de kern." },
-      { "titel": "Respecteer grenzen", "tekst": "Nee is nee. Vraag voordat je iemand aanraakt, fotografeert of optrommelt." },
-      { "titel": "Geen disspeech", "tekst": "Geen racistische, seksistische, fascistische of discriminerende uitspraken of symbolen." },
-      { "titel": "Deel de ruimte", "tekst": "Ruim je zwerfvuil op en behandel het huis alsof het van jou is. Want eigenlijk is het dat." }
+      {
+        "titel": "Wees solidair",
+        "tekst": "Look out for each other. Grijp in als je ziet dat iets niet kan, of verwittig iemand van de kern."
+      },
+      {
+        "titel": "Respecteer grenzen",
+        "tekst": "Nee is nee. Vraag voordat je iemand aanraakt, fotografeert of ..."
+      },
+      {
+        "titel": "Geen disspeech",
+        "tekst": "Geen racistische, seksistische, fascistische of discriminerende uitspraken of symbolen."
+      },
+      {
+        "titel": "Deel de ruimte",
+        "tekst": "Ruim je afval op en behandel het café alsof het van jou is. Want eigenlijk is het dat."
+      }
     ],
-    "werkTitel": "Word lid van de kern",
-    "werkTekst": "De toog draait op mensen zoals jij. Tappen, koken, opkuisen, plakken, bands boeken of gewoon meedenken in de vergadering: alles kan, niks moet. Kom naar een kernvergadering of stuur ons een berichtje.",
-    "adres": "Voetweg 48\n9000 Gent\n(vlak bij de Overpoort)",
-    "fbUrl": "https://www.facebook.com/molotov.cafe",
-    "igUrl": "https://www.instagram.com/molotovgent",
     "contactInfo": "Stuur een mail naar info@molotov.gent, een DM op Instagram of spreek iemand aan aan de toog.",
+    "igUrl": "https://www.instagram.com/molotovgent",
+    "overTitel": "Vrijheid, onder elkaars vleugels",
+    "kicker": "Jeugdhuis · Gent",
+    "fbUrl": "https://www.facebook.com/molotov.cafe",
+    "werkTekst": "De toog draait op mensen zoals jij. Tappen, kuisen, bands boeken of gewoon meedenken in de vergadering: alles kan, niks moet. Kom naar een vergadering of stuur ons een berichtje.",
     "email": "info@molotov.gent",
-    "footerTekst": "JAC Molotov · Voetweg 48, 9000 Gent · 100% vrijwilligers, 0% winst."
+    "adres": "Voetweg 48\n9000 Gent\n(vlak bij de Overpoort)",
+    "werkTitel": "Word vrijwilliger",
+    "safeIntro": "Molotov is een plek waar je moet kunnen zijn wie je bent. Racisme, seksisme, homofobie, transfobie, fascisme, aanranding en agressie hebben hier geen plaats. Iemand die zich onveilig voelt, kan altijd terecht bij de toog of een kernlid."
   },
   "events": []
 }
