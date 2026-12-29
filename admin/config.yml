@@ -10,8 +10,7 @@
 # ============================================================
 
 backend:
-  name: github
-  repo: JAC-Molotov/molotov-site
+  name: git-gateway
   branch: main
 
 # Voorbeeld voor GitLab:
