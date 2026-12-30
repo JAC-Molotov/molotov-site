@@ -161,7 +161,7 @@ function render(data) {
 
   /* SAFE SPACE */
   html += '<section id="safe" class="safe"><div class="wrap"><p class="kicker" style="color:rgba(0,0,0,.6)">House rules</p>' +
-    '<h2>Safe space: voor iedereen</h2><p style="color:#2b0000">' + esc(s.safeIntro) + '</p>' +
+    '<h2>Safe(r) space: voor iedereen</h2><p style="color:#2b0000">' + esc(s.safeIntro) + '</p>' +
     '<div class="grid" style="margin-top:2rem">';
   (s.safeKaarten || []).forEach(function (k) {
     html += '<div class="card"><h3>' + esc(k.titel) + '</h3><p>' + esc(k.tekst) + '</p></div>';
