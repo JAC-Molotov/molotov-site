@@ -13,10 +13,6 @@
       {
         "titel": "Collectief",
         "tekst": "Workshops, filmavonden, lezingen en acties. Beslissingen nemen we samen, horizontaal en zonder hiërarchie."
-      },
-      {
-        "titel": "Openingsuren",
-        "tekst": "Maandag: 16:00 - 03:00\nDinsdag: 16:00 - 03:00\nWoensdag: 16:00 - 03:00\nDonderdag: 16:00 - 03:00\nVrijdag: 16:00 - 03:00\nZaterdag: 16:00 - 03:00\nZondag: 16:00 - 03:00\n"
       }
     ],
     "heroTitel1": "JAC",
@@ -47,6 +43,7 @@
     "kicker": "Jeugdhuis · Gent",
     "fbUrl": "https://www.facebook.com/molotov.cafe",
     "werkTekst": "De toog draait op mensen zoals jij. Tappen, kuisen, bands boeken of gewoon meedenken in de vergadering: alles kan, niks moet. Kom naar een vergadering of stuur ons een berichtje.",
+    "events": [],
     "email": "info@molotov.gent",
     "adres": "Voetweg 48\n9000 Gent\n(vlak bij de Overpoort)",
     "werkTitel": "Word vrijwilliger",
