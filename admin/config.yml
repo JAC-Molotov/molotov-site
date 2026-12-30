@@ -9,18 +9,22 @@
 #   -  molotov-site         -> de naam van je repository
 # ============================================================
 
+# BELANGRIJK: gebruik "git-gateway" als je inlogt via Netlify Identity
+# (de aanbevolen route). Alleen als je een eigen OAuth-provider gebruikt,
+# zet je hier "github" neer met repo en base_url.
 backend:
   name: git-gateway
   branch: main
 
-# Voorbeeld voor GitLab:
+# Voorbeeld met directe GitHub-backend (eigen OAuth nodig):
 # backend:
-#   name: gitlab
+#   name: github
 #   repo: JOUW-GEBRUIKERSNAAM/molotov-site
 #   branch: main
+#   base_url: https://jouw-oauth-worker.workers.dev
 
-site_url: https://JAC-Molotov.github.io/molotov-site
-logo_url: https://JAC-Molotov.github.io/molotov-site/favicon.png
+site_url: https://jac-molotov.netlify.app
+logo_url: https://jac-molotov.netlify.app/favicon.png
 locale: nl
 
 media_folder: "uploads"
@@ -70,24 +74,25 @@ collections:
               - { label: "Facebook-link", name: fbUrl, widget: string }
               - { label: "Instagram-link", name: igUrl, widget: string }
               - { label: "Vragen-blok", name: contactInfo, widget: text }
+              - { label: "Openingsuren", name: openingsuren, widget: text, required: false }
               - { label: "Footer-tekst", name: footerTekst, widget: string }
+              - label: "Agenda (events)"
+                name: events
+                widget: list
+                summary: "{{fields.datum}} — {{fields.titel}}"
+                fields:
+                  - { label: "Datum (zoals getoond, bv. vr 12 feb)", name: datum, widget: string }
+                  - { label: "Titel", name: titel, widget: string }
+                  - { label: "Info (uur, prijs, extra)", name: info, widget: string, required: false }
 
-  # ---------------- AGENDA / EVENTS ----------------
-  - name: "events"
-    label: "Agenda"
-    description: "Komende activiteiten. Ze verschijnen meteen op de agenda."
-    folder: "events"
-    format: "json"
-    extension: "json"
-    create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    sortable_fields: [datum, titel]
-    summary: "{{datum}} — {{titel}}"
-    fields:
-      - { label: "Datum (zoals getoond, bv. vr 12 feb)", name: datum, widget: string }
-      - { label: "Titel", name: titel, widget: string }
-      - { label: "Info (uur, prijs, extra)", name: info, widget: string, required: false }
-      - { label: "Sorteerdatum", name: sortDatum, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false }
+# ------------------------------------------------------------
+# WAAROM STAAN DE EVENTS HIERBOVEN EN NIET ALS LOSSE BESTANDEN?
+# De website leest alle inhoud uit één bestand: content.json.
+# Events als losse bestanden in een map "events/" zou de site
+# niet zien, omdat een statische site geen map-inhoud kan oplijsten.
+# Met de list-widget hierboven schrijft Decap elk nieuw event
+# rechtstreeks in de "events"-lijst van content.json.
+# ------------------------------------------------------------
 
 # ============================================================
 # HANDLEIDING (niet uploaden, dit is uitleg)
@@ -104,8 +109,19 @@ collections:
 #      <meta name="viewport" content="width=device-width,initial-scale=1"/>
 #      <title>Molotov CMS</title>
 #    </head><body>
+#      <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 #      <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 #    </body></html>
+#
+#    LOGIN-PROBLEMEN? Checklist:
+#    - config.yml moet "backend: name: git-gateway" hebben (net als hierboven),
+#      niet "github", zolang je via Netlify Identity inlogt.
+#    - Identity moet "Enabled" zijn op de site in Netlify.
+#    - Registration preferences op "Invite only", en de genodigde moet eerst
+#      via de e-mail zijn uitnodigingslink een wachtwoord hebben gekozen.
+#    - Git Gateway moet "Enabled" zijn (Identity > Services).
+#    - Daarna inloggen op https://jac-molotov.netlify.app/admin/
+#      met e-mail + wachtwoord (niet met GitHub).
 #
 #    admin/config.yml:
 #    -----------------
