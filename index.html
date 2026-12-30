@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>JAC Molotov — Jeugdhuis in Gent</title>
-<meta name="description" content="JAC Molotov is een jeugdhuis en saf(er) space in Gent, vlak bij de Overpoort. Cafe, concerten, workshops en een vrijwilligerscollectief." />
+<title>JAC Molotov — Anarchistisch jeugdhuis in Gent</title>
+<meta name="description" content="JAC Molotov is een jeugdhuis en safe space in Gent, vlak bij de Overpoort. Cafe, concerten, workshops en een vrijwilligerscollectief." />
 <style>
   :root {
     --zwart:#0e0e0e; --donker:#161616; --rood:#e22424; --rood-donker:#a31616;
@@ -71,7 +71,7 @@
     <a class="logo" href="#top">JAC <em>MOLOTOV</em></a>
     <nav>
       <a href="#over">Over</a>
-      <a href="#safe">Safe(r) space</a>
+      <a href="#safe">Safe space</a>
       <a href="#agenda">Agenda</a>
       <a href="#meewerken">Meewerken</a>
       <a href="#contact">Contact</a>
@@ -103,7 +103,7 @@ var DEFAULTS = {
     kicker: "Jeugdhuis · Gent",
     heroTitel1: "JAC",
     heroTitel2: "MOLOTOV",
-    heroSub: "Een zelfstandig collectief, een café, een podium en een safe(r) space vlak bij de Overpoort. Geen bazen, geen winst: jongeren maken hier zelf de dienst uit.",
+    heroSub: "Een zelfstandig collectief, een café, een podium en een safe space vlak bij de Overpoort. Geen bazen, geen winst: jongeren maken hier zelf de dienst uit.",
     overTitel: "Vrijheid, onder elkaars vleugels",
     overTekst: "JAC Molotov is een jeugdhuis in het centrum van Gent. We worden gedragen door een kern van vrijwilligers en staan los van elke overheid, kerk of commerciële exploitant. Alles wat hier gebeurt, wordt door de jongeren zelf beslist: wat er op het programma staat, wat er aan de toog staat en hoe de ruimte eruitziet.",
     overKaarten: [
@@ -111,27 +111,25 @@ var DEFAULTS = {
       { titel: "Podium", tekst: "Concerten, open mics en DJ-avonden voor bands en artiesten die nergens anders een plek krijgen." },
       { titel: "Collectief", tekst: "Workshops, filmavonden, lezingen en acties. Beslissingen nemen we samen, horizontaal en zonder hiërarchie." }
     ],
-    safeIntro: "Molotov is een plek waar je moet kunnen zijn wie je bent. Racisme, seksisme, homofobie, transfobie, fascisme, aanranding en agressie hebben hier geen plaats. Iemand die zich onveilig voelt, kan altijd terecht bij de toog of een vrijwilliger.",
+    safeIntro: "Molotov is een plek waar je moet kunnen zijn wie je bent. Racisme, seksisme, homofobie, transfobie, fascisme, aanranding en agressie hebben hier geen plaats. Iemand die zich onveilig voelt, kan altijd terecht bij de toog of een kernlid.",
     safeKaarten: [
-      { titel: "Wees solidair", tekst: "Look out for each other. Grijp in als je ziet dat iets niet kan, of verwittig iemand van de vrijwilligers." },
+      { titel: "Wees solidair", tekst: "Look out for each other. Grijp in als je ziet dat iets niet kan, of verwittig iemand van de kern." },
       { titel: "Respecteer grenzen", tekst: "Nee is nee. Vraag voordat je iemand aanraakt, fotografeert of optrommelt." },
       { titel: "Geen disspeech", tekst: "Geen racistische, seksistische, fascistische of discriminerende uitspraken of symbolen." },
-      { titel: "Deel de ruimte", tekst: "Ruim je afval op en behandel het café alsof het van jou is. Want eigenlijk is het dat." }
+      { titel: "Deel de ruimte", tekst: "Ruim je zwerfvuil op en behandel het huis alsof het van jou is. Want eigenlijk is het dat." }
     ],
-    werkTitel: "Word vrijwilliger",
-    werkTekst: "De toog draait op mensen zoals jij. Tappen, opkuisen, bands boeken of gewoon meedenken in de vergadering: alles kan, niks moet. Kom naar een vergadering of stuur ons een berichtje.",
+    werkTitel: "Word lid van de kern",
+    werkTekst: "De toog draait op mensen zoals jij. Tappen, koken, opkuisen, plakken, bands boeken of gewoon meedenken in de vergadering: alles kan, niks moet. Kom naar een kernvergadering of stuur ons een berichtje.",
     adres: "Voetweg 48\n9000 Gent\n(vlak bij de Overpoort)",
     fbUrl: "https://www.facebook.com/molotov.cafe",
     igUrl: "https://www.instagram.com/molotovgent",
     contactInfo: "Stuur een mail naar info@molotov.gent, een DM op Instagram of spreek iemand aan aan de toog.",
     email: "info@molotov.gent",
+    openingsurenTitel: "Open",
+    openingsuren: "do 18u – 23u\nvr 18u – 01u\nza 16u – 01u\nzo 16u – 23u\nma–wo gesloten",
     footerTekst: "JAC Molotov · Voetweg 48, 9000 Gent · 100% vrijwilligers, 0% winst."
   },
-  events: [
-    { id: "e1", datum: "vr 00 jan", titel: "Kom gewoon langs", info: "Deuren 20u · vrije bijdrage" },
-    { id: "e2", datum: "za 00 jan", titel: "Geen titel", info: "18u " },
-    { id: "e3", datum: "vr 00 jan", titel: "Check socials", info: "21u · " }
-  ]
+  events: []
 };
 
 function esc(s) {
@@ -163,7 +161,7 @@ function render(data) {
 
   /* SAFE SPACE */
   html += '<section id="safe" class="safe"><div class="wrap"><p class="kicker" style="color:rgba(0,0,0,.6)">House rules</p>' +
-    '<h2>Safe(r) space: voor iedereen</h2><p style="color:#2b0000">' + esc(s.safeIntro) + '</p>' +
+    '<h2>Safe space: voor iedereen</h2><p style="color:#2b0000">' + esc(s.safeIntro) + '</p>' +
     '<div class="grid" style="margin-top:2rem">';
   (s.safeKaarten || []).forEach(function (k) {
     html += '<div class="card"><h3>' + esc(k.titel) + '</h3><p>' + esc(k.tekst) + '</p></div>';
@@ -187,7 +185,7 @@ function render(data) {
   html += '<section id="meewerken" class="balk"><div class="wrap">' +
     '<p class="kicker" style="color:rgba(0,0,0,.55)">Vrijwilligers gezocht</p>' +
     '<h2>' + esc(s.werkTitel) + '</h2><p>' + esc(s.werkTekst) + '</p>' +
-    '<a class="btn solid" style="border-color:#111;background:#111;color:var(--geel)" href = https://links.molotov.gent/vrijwilliger>Ik wil meehelpen</a>' +
+    '<a class="btn solid" style="border-color:#111;background:#111;color:var(--geel)" href="#contact">Ik wil meehelpen</a>' +
     '</div></section>';
 
   /* CONTACT */
@@ -197,6 +195,12 @@ function render(data) {
     '<li><span class="label">Socials</span><a href="' + esc(s.fbUrl) + '" target="_blank" rel="noopener">Facebook</a> · <a href="' + esc(s.igUrl) + '" target="_blank" rel="noopener">Instagram</a></li>' +
     '<li><span class="label">Vragen</span>' + esc(s.contactInfo) + '</li>' +
     '</ul></div></section>';
+
+  /* OPENINGSUREN */
+  html += '<section id="open" style="padding-top:0"><div class="wrap"><div class="card" style="border-left-color:var(--geel)">' +
+    '<h3 style="color:var(--geel)">' + esc(s.openingsurenTitel || "Open") + '</h3>' +
+    '<p style="white-space:pre-line">' + esc(s.openingsuren || "") + '</p>' +
+    '</div></div></section>';
 
   document.getElementById("top").innerHTML = html;
   document.getElementById("footer-tekst").textContent = s.footerTekst;
